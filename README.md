@@ -23,7 +23,7 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/features.jpg" alt="Features" width="100%">
 </p>
 
-Say one mod makes tyres grip better in mud and another adds a wheel wear system. Both hook into the game's wheel code.
+Say one mod makes tires grip better in mud and another adds a wheel wear system. Both hook into the game's wheel code.
 Farming Simulator doesn't referee that: whichever mod is loaded later decides, and depending on how it was written the
 other mod's code may never run again. Nothing tells you; you only notice that a feature you installed does nothing.
 
@@ -161,9 +161,11 @@ mods, so nothing can look inside a function. Instead:
 - `config/knownIncompatible.xml`: shipped incompatible pairs (empty: only pairs confirmed in game belong there).
 - Generated: `tools/make_l10n.py` (translations), `tools/make_gui.py` (page layout), `tools/make_textures.py`
   (textures; the mod icon from `_brand/tools/make_icons.py <brand> <work> --modhub modMux`), `tools/make_readme.py`.
-- Test: `python tests/test_offline.py` runs everything in the game's Lua 5.1 (`pip install lupa`) with a fake game that
-  works like the real one (no `debug`, an environment per mod) and fake mods fighting over functions, through several
-  starts (levers, evidence, safe mode, kill switch, abnormal load, every button of the page, loaded late).
+- Specs: `docs/specs/` lists every requirement with a number; new work starts there.
+- Test: `python tests/run_all.py` runs everything in the game's Lua 5.1 (`pip install lupa`) with a fake game that
+  works like the real one (no `debug`, an environment per mod, `tests/harness.py`) and fake mods fighting over
+  functions: whole starts in a row (`test_offline.py`: levers, evidence, safe mode, kill switch, abnormal load, every
+  button of the page, loaded late) and one requirement at a time (`test_specs_*.py`), each check naming its number.
 - Build: `python -I tools/build_zip.py dist/FS25_0_ModMux.zip`.
 
 </details>

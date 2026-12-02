@@ -512,7 +512,7 @@ T = [
     ("mm_veh_hours", "Operating hours", "Betriebsstunden"),
     ("mm_veh_wheel", "Wheel %d", "Rad %d"),
     ("mm_veh_wheelValue", "%s, grip %s, slip %s", "%s, Haftung %s, Schlupf %s"),
-    ("mm_veh_wheelHelp", "Grip is the tyre's friction on what it stands on (1.00 = the game's normal). Slip is how much the wheel "
+    ("mm_veh_wheelHelp", "Grip is the tire's friction on what it stands on (1.00 = the game's normal). Slip is how much the wheel "
      "spins faster than the vehicle moves.",
      "Haftung ist die Reibung des Reifens auf dem Untergrund (1,00 = normal im Spiel). Schlupf ist, wie viel sich das Rad schneller "
      "dreht als das Fahrzeug fährt."),

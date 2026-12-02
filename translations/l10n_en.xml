@@ -355,7 +355,7 @@
         <text name="mm_veh_hours" text="Operating hours"/>
         <text name="mm_veh_wheel" text="Wheel %d"/>
         <text name="mm_veh_wheelValue" text="%s, grip %s, slip %s"/>
-        <text name="mm_veh_wheelHelp" text="Grip is the tyre's friction on what it stands on (1.00 = the game's normal). Slip is how much the wheel spins faster than the vehicle moves."/>
+        <text name="mm_veh_wheelHelp" text="Grip is the tire's friction on what it stands on (1.00 = the game's normal). Slip is how much the wheel spins faster than the vehicle moves."/>
         <text name="mm_veh_contact_none" text="in the air"/>
         <text name="mm_veh_contact_ground" text="on the ground"/>
         <text name="mm_veh_contact_object" text="on an object"/>

@@ -833,6 +833,7 @@ end
 ----------------------------------------------------------------------------------------------------------------
 
 ModMuxScan.CATEGORIES = {
+    -- the British spellings in two word lists are on purpose: they match function names other mods spell that way
     {id = "wheels", words = {"wheel", "tire", "tyre", "crawler", "friction", "suspension"}},
     {id = "hud", words = {"hud", "display", "gui", "menu", "dialog", "screen", "overlay", "hotspot", "frame", "ingamemap",
         "notification", "help"}},

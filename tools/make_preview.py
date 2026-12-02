@@ -1,5 +1,5 @@
-"""Mock-ups of the ModMux page: runs ModMux in the offline test's fake game (fake mods, see tests/test_offline.py),
-takes the real tab models (rows, details, buttons) and draws them in the page's own layout and colours
+"""Mock-ups of the ModMux page: runs ModMux in the offline test's fake game (fake mods, see tests/harness.py),
+takes the real tab models (rows, details, buttons) and draws them in the page's own layout and colors
 (gui/ModMuxFrame.xml) with headless Chrome, 1920x1080. They are previews for the README / the user, NOT in-game
 screenshots: never upload them to ModHub.
 Usage: python tools/make_preview.py            (needs lupa and Chrome)  -> previews/page_<tab>.png"""
@@ -13,11 +13,12 @@ import tempfile
 project = pathlib.Path(__file__).resolve().parent.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
-# the test harness without its checks
-src = (project / "tests" / "test_offline.py").read_text(encoding="utf-8")
-harness = src[:src.index("# Launch 1: nothing set")]
-ns = {"__file__": str(project / "tests" / "test_offline.py"), "__name__": "preview"}
-exec(compile(harness, "test_offline.py", "exec"), ns)
+# the offline tests' fake game (tests/harness.py)
+sys.path.insert(0, str(project / "tests"))
+sys.dont_write_bytecode = True
+import harness  # noqa: E402
+
+ns = vars(harness)
 ns["TITLES"].update({"FS25_AlphaWheels": "Alpha Wheels", "FS25_BetaHud": "Beta HUD", "FS25_NovaPhysics": "Nova Physics",
                      "FS25_OmegaPlus": "Omega Plus", "FS25_PiTools": "Pi Tools", "FS25_ZetaDrive": "Zeta Drive",
                      "FS25_ZetaDrive_v2": "Zeta Drive"})

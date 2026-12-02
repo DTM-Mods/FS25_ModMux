@@ -29,4 +29,5 @@ jobs:
       # Settings for this mod (all optional, see DTM-Mods/.github ci/README.md):
       zip-name: FS25_0_ModMux        # the 0 makes the game load it before the mods it watches
       # max-files: 0                 # no GIANTS ModHub 128-file limit (big mods that never go to ModHub)
-      test-command: pip install --quiet lupa && python tests/test_offline.py
+      test-command: python tests/run_all.py   # offline tests (CI installs lupa)
+      spec-check: strict             # docs/specs: every requirement needs a test naming its ID, or [manual] / [todo]

@@ -132,6 +132,8 @@ def settings_this_load():
     check(P() == 5, "SET-021 the levers switch")
     L.lua_in_env('ModMux.safeReason = "killSwitch" ModMux.safeMode = true')
     check(P() == 4, "SET-021 not the levers switch with the kill switch")
+    L.lua_in_env('ModMux.settings.options.leversSuspended = false')
+    check(P() == 4, "SET-021 not the levers switch with the kill switch, either way")
     L = fresh()
     L.lua_in_env('ModMux.settings.picks["Vehicle.update"] = {mode = "winner", mod = "FS25_NovaPhysics"} ModMux.saveSettings()')
     L = Launch(quiet=True)
@@ -320,6 +322,17 @@ def own_errors():
     logs = [line for line in lua_list(L.g.LOGS) if "test step" in line]
     check(len(logs) == 1 and logs[0].startswith("error: [ModMux] test step stopped with an error, ModMux carries on without it: ")
           and "boom" in logs[0], "SAFE-030 logged: %s" % logs)
+    res = L.lua_in_env('''local G = ModMuxOrigin.G
+        local saved = G.coroutine
+        G.coroutine = nil
+        local got
+        local ok = ModMux.guard("plain step", function(a) got = a end, 7)
+        local errors = #ModMux.errors
+        local caught = pcall(ModMux.guard, "plain failing step", function() error("bang") end)
+        G.coroutine = saved
+        return ok, got, caught, #ModMux.errors == errors''')
+    check(res == (True, 7, False, True), "SAFE-031 without coroutines a step runs directly and its error isn't caught: %s"
+          % (res,))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -342,6 +355,11 @@ def report_file():
     check(os.path.exists(path) and answer == "Written: " + FOLDER.replace("\\", "/") + "/ModMux.log",
           "REPORT-025 modMuxReport writes it: %s" % answer)
     os.remove(path)
+    L.lua.execute("SAVED_CREATE = createFile createFile = function() return 0 end")
+    answer = L.env.ModMux.consoleReport(L.env.ModMux)
+    L.lua.execute("createFile = SAVED_CREATE")
+    check(not os.path.exists(path) and answer == "Could not write " + FOLDER.replace("\\", "/") + "/ModMux.log",
+          "REPORT-025 a file it can't make: %s" % answer)
     leave(L)
     check(os.path.exists(path), "REPORT-001 written when the map is left")
 

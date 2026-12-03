@@ -36,8 +36,8 @@ touched.
   order the changes were made.
 - **LEVER-023** Ordering: the changes are sorted by their mod's priority, a higher mod outer (it runs last and has the
   last word); changes of equal priority keep their order. A lost change comes back only when its mod's
-  priority is higher than that of every mod with a plain replacement in the chain and of the chain's other mods
-  innermost first up to the first ranked one.
+  priority is higher than that of every mod with a plain replacement in the chain and of the chain's mods innermost
+  first up to the first ranked one (its own mod included).
 - **LEVER-024** A plain replacement can't be taken apart: the outermost one that stays is a fixed base and only the
   changes on top of it are rebuilt; when a muted change sits inside it the result is `partial`.
 - **LEVER-025** When a winner removes the plain replacement, the winner's changes hidden under it come back on the
@@ -49,7 +49,7 @@ touched.
 - **LEVER-030** The levers apply once per load, on ModMux's first update after the mission has loaded, with the setup the
   load started with, and never in safe mode. A rebuilt function goes into its class at once and is logged as info
   `[ModMux] <id>: <plan> (<status>)`; one that can't be rebuilt stays as it was and is logged as a warning
-  `[ModMux] <id>: <plan> not possible (<status>), left as it was`.
+  `[ModMux] <id>: <plan> not possible (<status>), left as it was`; a `same` result is not logged.
 - **LEVER-031** For every conflict with a plan ModMux keeps the plan, the status and whether the function was rebuilt,
   and counts the rebuilt functions. For a rebuilt function it reads the chain again and ADVANCED shows that instead of
   the chain the mods loaded (without the game's original and the lost and hidden lines); the rebuilt wrappers come from

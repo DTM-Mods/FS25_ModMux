@@ -197,10 +197,23 @@ def hud_scan():
     L.load_mission()
     check(L.env.ModMux.startHudScan() is False, "PERF-030 no HUD scan without timers")
     L = fresh()
+    L.load_mission()
+    L.lua.execute("renderOverlay, renderText = nil, nil")
+    check(L.env.ModMux.startHudScan() is False and L.env.ModMuxPerf.hud is None,
+          "PERF-030 no HUD scan when the game has neither renderOverlay nor renderText")
+    L = fresh()
+    L.load_mission()
+    L.lua.execute("ORIGINAL_TEXT = renderText")
+    check(L.env.ModMux.startHudScan() is True, "PERF-033 a scan runs")
+    leave(L)
+    check(L.env.ModMuxPerf.hud is None and L.env.ModMuxReview.hudScanState == "done"
+          and same(L, L.lua.eval("renderText"), L.g.ORIGINAL_TEXT), "PERF-033 leaving the map stops it and puts renderText back")
+    L = fresh()
     L.lua.execute('''DRAWN = {}
         renderOverlay = function(...) table.insert(DRAWN, {...}) return "drawn" end''')
     L.load_mission()
     P = L.env.ModMuxPerf
+    L.lua.execute("ORIGINAL_TEXT, ORIGINAL_OVERLAY = renderText, renderOverlay")
     check(L.env.ModMux.startHudScan() is True and L.env.ModMuxReview.hudScanState == "running", "PERF-030 REV-031 running")
     check(L.env.ModMux.startHudScan() is False, "PERF-030 not twice")
     res = L.lua_in_env('''local G = ModMuxOrigin.G
@@ -236,12 +249,12 @@ def hud_scan():
     check(P.hud.framesLeft == left, "PERF-030 frames with a menu open don't count")
     L.lua.execute("g_gui = nil")
     wrapper = L.lua.eval("renderText")
-    L.lua.execute("drawFilledRect = function() end")  # someone replaces a wrapper meanwhile
+    L.lua.execute("MINE = function() end drawFilledRect = MINE")  # someone replaces a wrapper meanwhile
     L.frames(300)
     check(P.hud is None and L.env.ModMuxReview.hudScanState == "done", "PERF-030 300 frames, then REVIEW gets it (REV-031 done)")
-    check(not same(L, L.lua.eval("renderText"), wrapper) and L.env.ModMuxScan.transparent[L.lua.eval("renderOverlay")] is None,
-          "PERF-032 the game's functions are put back")
-    check(L.lua.eval("drawFilledRect") is not None and P.hud is None, "PERF-032 a replaced wrapper is left alone")
+    check(not same(L, L.lua.eval("renderText"), wrapper) and same(L, L.lua.eval("renderText"), L.g.ORIGINAL_TEXT)
+          and same(L, L.lua.eval("renderOverlay"), L.g.ORIGINAL_OVERLAY), "PERF-032 the game's functions are put back")
+    check(same(L, L.lua.eval("drawFilledRect"), L.g.MINE), "PERF-032 a replaced wrapper is left alone")
 
 
 @test
@@ -615,6 +628,10 @@ def errors_list():
     check(detail[:3] == ["Error x2: a err2", "Error x1: a err", "Warning x5: a warn"] and detail[-1] == tx("mm_err_helpError"),
           "ERR-030 details: %s" % detail)
     check(tx("mm_err_unattributed") in lua_list(rs[3].detail), "ERR-030 the game's row")
+    by_count, _ = build(ERR, "ERRORS", errorsByCount=True)
+    order = [cells(r)[0] for r in rows(by_count)]
+    check(order == ["AlphaWheels", "BetaHud", "Game / not attributed", "Zeta Drive"],
+          "ERR-030 sorted by count: most error entries first, then most messages: %s" % order)
     check(model.subHeader.startswith("4 error(s), 2 warning(s) from 3 mod(s)  |"), "ERR-033 %s" % model.subHeader)
     check([(a[0], a[1], a[2]) for a in acts(model)] == [("allMessages", 1, "All messages"), ("sort", 2, "Sort: most frequent"),
                                                         ("hideGame", 3, "Only mods"), ("clear", 4, "Clear list")],
@@ -1580,6 +1597,45 @@ def page_register():
     L.lua.execute('InGameMenu = {} g_gui = {screenControllers = {}} g_dedicatedServer = {}')
     L.load_mission()
     check(not any("the ESC menu can't take new pages" in x for x in lua_list(L.g.LOGS)), "PAGE-001 not on a dedicated server")
+
+
+@test
+def page_left():
+    L = fresh()
+    L.load_mission()
+    frame = L.lua_in_env(FRAME)
+    L.env.ModMuxFrame.instance = frame
+    leave(L)
+    check(L.env.ModMuxFrame.instance is None, "PAGE-003 leaving the map lets the page go")
+    frame.rebuild = L.lua.eval("function() BUILT = (BUILT or 0) + 1 end")
+    L.lua_in_env("ModMux.onReviewChanged()")
+    check(not L.g.BUILT, "PAGE-003 a change no longer rebuilds it")
+
+
+@test
+def page_images():
+    L = fresh()
+    L.load_mission()
+    L.lua_in_env(FRAME)
+    res = L.lua_in_env('''local G = ModMuxOrigin.G
+        local getUVs = G.GuiUtils.getUVs
+        G.GuiUtils.getUVs = function(rect, size) UV_SIZE = {rect[3], rect[4], size[1], size[2]} return {0, 0.5, 1, 0.5} end
+        local root, a, b, c, d = FAKE(), FAKE(), FAKE(), FAKE(), FAKE()
+        root.name, a.name, b.id, c.name, d.name = "root", "mmImg_bg", "mmImg_line", "other", "mmImg_deep"
+        for _, e in ipairs({a, b, d}) do e.setImageUVs = function(self, _, ...) self.uvs = {...} end end
+        c.elements = {d}
+        root.elements = {a, b, c}
+        ModMuxFrame.applyImages(root)
+        a.image = "kept"
+        ModMuxFrame.applyImages(root)
+        G.GuiUtils.getUVs = getUVs
+        return a.image, b.image, d.image, tostring(c.image), tostring(root.image), table.concat(d.uvs, " "),
+            table.concat(UV_SIZE, " ")''')
+    ui = (L.env.ModMux.MOD_DIR + "gui/modMux_ui.dds")
+    check(res[1:3] == (ui, ui) and res[3:5] == ("nil", "nil"), "PAGE-004 mmImg_ elements (by name or id, nested) get the image: %s"
+          % (res,))
+    check(res[0] == "kept", "PAGE-004 each element once")
+    check(res[5] == "0 0.5 1 0.5" and res[6] == "64 64 64 64", "PAGE-004 the whole 64 px image: %s" % (res,))
 
 
 @test

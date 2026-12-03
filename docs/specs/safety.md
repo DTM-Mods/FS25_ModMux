@@ -32,8 +32,11 @@ hand, a savegame that loads without its farms can't be saved, and ModMux's own e
 
 ## ModMux's own errors
 - **SAFE-030** A step of ModMux's own work that stops with an error (boot, the scans, the mission work, settings, key
-  bindings, evidence, the report) is logged as `[ModMux] <step> stopped with an error, ModMux carries on without it:
-  <error>`, noted, and skipped: the error never reaches the game or the other mods.
+  bindings, the evidence read while playing or when the page opens, the report written when the map is left) is logged
+  as `[ModMux] <step> stopped with an error, ModMux carries on without it: <error>`, noted, and skipped: the error never
+  reaches the game or the other mods.
+- **SAFE-031** A game without the `coroutine` library runs each step directly: it works the same, but an error in it is
+  not caught.
 
 ## What ModMux writes
 - **SAFE-040** ModMux writes only into `modSettings/FS25_ModMux/` in the game's profile folder: settings.xml,

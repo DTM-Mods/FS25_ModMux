@@ -10,8 +10,9 @@ knows whether each change runs or is blocked, and keeps that for the next loads.
   switch.
 - **EVID-002** A change whose probe ran is `runs`; a change whose function ran at least 20 times without it is `blocked`
   and from then on lost; with fewer runs it has no verdict yet. Each change notes how often its function ran.
-- **EVID-003** A new verdict changes the conflict's kind (runs: `overwrite`, blocked: `lost`), sorts the conflicts again,
-  builds the REVIEW findings again and writes ModMux.log again.
+- **EVID-003** A new verdict classifies the conflict again (see SCAN-031: a blocked change makes it `lost`, and it
+  becomes `overwrite` once every hidden change is known to run), sorts the conflicts again, builds the REVIEW findings
+  again and writes ModMux.log again.
 - **EVID-004** The counter passes all arguments and return values on.
 - **EVID-005** The probes are read every 5 s of play (`ModMux.EVIDENCE_INTERVAL_MS`), when the ModMux page opens and when
   the map is left; never before the mission has loaded.

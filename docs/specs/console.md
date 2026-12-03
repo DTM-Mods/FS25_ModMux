@@ -41,7 +41,8 @@ play points at what needs a look. Other mods reach ModMux through the global `g_
   `<mod> is parked on the next load` / `<mod> runs normally on the next load`; an unknown mod answers `Unknown mod: <name>`.
 - **REPORT-024** `modMuxLevers on|off` turns the levers on or off from the next load (`Levers on from the next load`,
   `Levers off from the next load`); anything else answers `modMuxLevers on|off`.
-- **REPORT-025** `modMuxReport` writes ModMux.log and answers `Written: <path>`.
+- **REPORT-025** `modMuxReport` writes ModMux.log and answers `Written: <path>`, or `Could not write <path>` when the
+  file can't be made.
 
 ## Notifications
 - **REPORT-030** 8 s of play after the mission loaded, ModMux shows once: a critical notification when saves are blocked;

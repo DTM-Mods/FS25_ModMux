@@ -1,5 +1,5 @@
 -- ModMux: its page in the ESC menu (same way of adding a page as Player Trading+, checked in game).
--- Six tabs over one list and a details panel. What a tab shows and what its buttons do comes from ModMuxTabs; this
+-- Nine tabs over one list and a details panel. What a tab shows and what its buttons do comes from ModMuxTabs; this
 -- file only draws it and passes the buttons on.
 
 ModMuxFrame = {}

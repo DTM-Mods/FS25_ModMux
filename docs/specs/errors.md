@@ -32,7 +32,8 @@ scripts that stop with a Lua error. The engine gives mods no way to read log.txt
 ## The ERRORS tab
 - **ERR-030** Per mod (the default): one row per mod with `<n> error(s), <m> warning(s)` and the verdict Errors (red) or
   Warnings (yellow); the details list its messages as `<Error|Warning> x<count>: <text>` (16 at most, then `... and <n>
-  more`) and what to do. The game's and unknown messages are under "Game / not attributed".
+  more`) and what to do. The game's and unknown messages are under "Game / not attributed". Sorted by count, the rows
+  go by the number of error entries, most first, then by the number of messages in all.
 - **ERR-031** All messages: one row per entry with the mod, the text, the level (error red, warning yellow) and `<n>x`
   (yellow from 10); the details give the text, how it was seen (log, print, timers), how often and whether first while
   loading or while playing.

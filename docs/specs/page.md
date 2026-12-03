@@ -10,6 +10,9 @@ page itself.
   warning is logged and no page is added.
 - **PAGE-002** The page shows in the ESC menu with its icon, its tab bar and its layout as drawn in
   `gui/ModMuxFrame.xml`. [manual]
+- **PAGE-003** When the map is left the page is let go: a HUD scan that ends or a new verdict no longer rebuilds it.
+- **PAGE-004** Every element of the page and of its list rows whose name or id starts with `mmImg_` gets the image
+  `gui/modMux_ui.dds` (the whole 64 px image), each element once.
 
 ## Tabs
 - **PAGE-010** The tabs, in this order: OVERVIEW, CONFLICTS, KEYS, ERRORS, LIVE, VEHICLE, PERFORMANCE, REVIEW,

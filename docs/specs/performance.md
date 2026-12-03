@@ -28,14 +28,16 @@ from the next load without uninstalling it; and the HUD overlap scan, which note
   work). ModMux counts the parked functions per mod.
 
 ## HUD overlap scan
-- **PERF-030** The HUD scan only starts with the timers installed and no scan running. For 300 frames in which no menu is
-  open it wraps `renderOverlay`, `drawFilledRect`, `renderText` and `setTextAlignment` and notes, per mod, every rectangle
-  drawn inside that mod's timed code: width and height above 0 and at most 0.9 of the screen, each rectangle once, at
-  most 64 per mod. Everything is passed on to the game's functions unchanged.
+- **PERF-030** The HUD scan only starts with the timers installed, no scan running and the game's `renderOverlay` or
+  `renderText` there. For 300 frames in which no menu is open it wraps `renderOverlay`, `drawFilledRect`, `renderText`
+  and `setTextAlignment` and notes, per mod, every rectangle drawn inside that mod's timed code: width and height above
+  0 and at most 0.9 of the screen, each rectangle once, at most 64 per mod. Everything is passed on to the game's
+  functions unchanged.
 - **PERF-031** A text's rectangle is as wide as `getTextWidth(size, text)` and as high as its size, starting at its x, or
   half its width to the left when centered, or its width to the left when aligned right.
 - **PERF-032** When the scan ends the game's functions are put back (unless something else replaced the wrapper in the
   meantime) and the rectangles go to REVIEW (see REV-030).
+- **PERF-033** Leaving the map ends a running HUD scan the same way.
 
 ## The PERFORMANCE tab
 - **PERF-040** One row per mod in the list: its title, its average `<n.nn> ms`, its share of the frame budget

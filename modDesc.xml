@@ -50,7 +50,7 @@ Changelog 1.0.0.2:
 - CONFLICTS opens on WHO BEATS WHOM: one line per pair of mods, saying which one overwrites, may overwrite, takes over or runs after the other, with buttons to let either one win.
 - Easier to read: only what needs a look is shown first, every pair gets a verdict (Broken, Check, Probably fine, Fine) and a suggested fix, functions are named in words, and the tabs show how many things wait on them.
 - New OVERVIEW tab: everything ModMux found on one page, with what waits for the next load and Undo all.
-- New KEYS tab: keys and buttons used by two mods, or by a mod and the game, in the same situation, with a free key to move one to.
+- New KEYS tab: keys and buttons used by two mods, or by a mod and the game, in the same situation, with a free key to move one to (for a keyboard key alone or with Ctrl, Shift or Alt).
 - New ERRORS tab: one line per mod with its errors and warnings, including scripts that stop while you play.
 - The summary ModMux.log lists both.
 
@@ -102,7 +102,7 @@ Changelog 1.0.0.2:
 - KONFLIKTE öffnet mit WER GEGEN WEN: eine Zeile pro Mod-Paar, welcher den anderen überschreibt, evtl. überschreibt, übernimmt oder nach ihm läuft, mit Tasten, um einen gewinnen zu lassen.
 - Leichter zu lesen: zuerst nur, was angesehen werden sollte, jedes Paar bekommt ein Urteil (Kaputt, Prüfen, Wohl in Ordnung, In Ordnung) und einen Vorschlag, Funktionen stehen in Worten, und die Reiter zeigen, wie viel auf sie wartet.
 - Neuer Reiter ÜBERSICHT: alles, was ModMux gefunden hat, auf einer Seite, mit dem, was auf den nächsten Start wartet, und Alles zurücknehmen.
-- Neuer Reiter TASTEN: Tasten und Knöpfe, die zwei Mods oder ein Mod und das Spiel in derselben Lage benutzen, mit einer freien Taste zum Ausweichen.
+- Neuer Reiter TASTEN: Tasten und Knöpfe, die zwei Mods oder ein Mod und das Spiel in derselben Lage benutzen, mit einer freien Taste zum Ausweichen (bei einer Tastaturtaste allein oder mit Strg, Umschalt oder Alt).
 - Neuer Reiter FEHLER: eine Zeile pro Mod mit seinen Fehlern und Warnungen, auch Skripte, die während des Spiels abbrechen.
 - Die Übersicht ModMux.log listet beides.
 

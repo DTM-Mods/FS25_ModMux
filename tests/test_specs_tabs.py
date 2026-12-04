@@ -782,9 +782,9 @@ def keys_tab():
     check([r.id for r in rs] == ["keys:KB_MOUSE_DEFAULT|KEY_lalt KEY_k", "keys:KB_MOUSE_DEFAULT|KEY_lctrl KEY_g"],
           "KEYS-020 KEYS-014 only clashes between mods, by key text: %s" % [r.id for r in rs])
     first = rs[1]
-    check(cells(first) == ["Left Ctrl + G", "AlphaWheels, OmegaPlus + Game", "in a vehicle, on foot, anywhere", "Mods"]
-          and first.colors[4] == "warn", "KEYS-021 KEYS-022 cells: %s" % cells(first))
-    check(cells(rs[0])[2] == "on foot, anywhere", "KEYS-021 a repeated situation adds anywhere once: %s" % cells(rs[0])[2])
+    check(cells(first) == ["Left Ctrl + G", "AlphaWheels, OmegaPlus + Game", "in a vehicle, on foot", "Mods"]
+          and first.colors[4] == "warn", "KEYS-021 KEYS-022 KEYS-024 cells: %s" % cells(first))
+    check(cells(rs[0])[2] == "on foot", "KEYS-024 a repeated situation adds nothing: %s" % cells(rs[0])[2])
     detail = lua_list(first.detail)
     check(detail[0] == tx("mm_keys_explainMods", "Left Ctrl + G"), "KEYS-021 the explanation")
     check(detail[2:5] == ["- AlphaWheels: Toggle wheels (in a vehicle)", "- OmegaPlus: OP_MENU (in a vehicle, on foot)",
@@ -812,7 +812,7 @@ def keys_tab():
     model, ui = build(L2, "KEYS")
     check(model.subHeader == tx("mm_sub_keys", 2, 0, tx("mm_keys_sourceDefaults")), "KEYS-023 the mods' default keys")
     any_row = [r for r in rows(model) if r.id == "keys:KB_MOUSE_DEFAULT|KEY_lalt KEY_k"][0]
-    check(cells(any_row)[2] == "on foot, anywhere", "KEYS-022 on foot: %s" % cells(any_row)[2])
+    check(cells(any_row)[2] == "on foot", "KEYS-022 KEYS-024 on foot, named once: %s" % cells(any_row)[2])
     cat = L2.lua_in_env('''local t = {}
         for _, c in ipairs({"SYSTEM", "", "PLAYER", "MENU_GAMEPAD"}) do
             local conflict = {id = "k", device = "KB_MOUSE_DEFAULT", keyText = "X", kind = "mods", mods = {"FS25_A", "FS25_B"},
@@ -824,6 +824,20 @@ def keys_tab():
         return table.concat(t, "|")''')
     check(cat == "always, in a vehicle|anywhere, in a vehicle|player, in a vehicle|in a menu, in a vehicle",
           "KEYS-022 always, anywhere, in a menu, other words: %s" % cat)
+    where = L2.lua_in_env('''local t = {}
+        for _, set in ipairs({{"VEHICLE", "VEHICLE", ""}, {"", "", "ONFOOT"}, {"VEHICLE ONFOOT", "ONFOOT", "VEHICLE"}}) do
+            local actions = {}
+            for i, c in ipairs(set) do
+                table.insert(actions, {name = "A" .. i, mod = "FS25_M" .. i, category = c})
+            end
+            ModMuxKeys.conflicts = {{id = "k", device = "KB_MOUSE_DEFAULT", keyText = "X", kind = "mods",
+                mods = {"FS25_M1", "FS25_M2", "FS25_M3"}, actions = actions}}
+            local m = ModMuxTabs.build({tab = ModMuxTabs.KEYS, view = 1})
+            table.insert(t, m.rows[1].cells[3])
+        end
+        return table.concat(t, "|")''')
+    check(where == "in a vehicle, anywhere|anywhere, on foot|in a vehicle, on foot",
+          "KEYS-024 situations named once, anywhere only for an action without a category: %s" % where)
 
 
 # ---------------------------------------------------------------------------------------------------------------

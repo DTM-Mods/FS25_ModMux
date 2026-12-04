@@ -848,7 +848,7 @@ ModMuxScan.CATEGORIES = {
     {id = "placeables", words = {"placeable", "building", "construct", "placement", "terrain", "landscap"}},
     {id = "player", words = {"player", "character", "handtool", "chainsaw", "camera"}},
     {id = "vehicles", words = {"vehicle", "motor", "drivable", "enterable", "attach", "trailer", "combine", "fill",
-        "discharge", "cover", "light", "implement", "tool", "baler", "wrapper", "trailer"}},
+        "discharge", "cover", "light", "implement", "tool", "baler", "wrapper"}},
     {id = "input", words = {"input", "action", "binding", "keyboard", "mouse", "gamepad"}},
     {id = "network", words = {"event$", "stream", "connection", "server", "client", "network", "sync"}},
 }

@@ -48,7 +48,9 @@ play points at what needs a look. Other mods reach ModMux through the global `g_
 - **REPORT-030** 8 s of play after the mission loaded, ModMux shows once: a critical notification when saves are blocked;
   a critical safe mode notification for the reasons killSwitch, lastLaunch and abnormal (not for suspended levers); and,
   only with the option "Warning on screen at start", a critical notification with the number of flat findings that
-  aren't dismissed (see REV-041), or else an info notification with the number of lost conflicts.
+  aren't dismissed (see REV-041), or else an info notification with the number of lost conflicts. A lost change also
+  makes a flat finding against the mod that blocks it (else the other mods in its chain), so the info notification
+  shows once the player dismissed those findings on REVIEW, or when no other mod could be named.
 - **REPORT-031** A minute of play after the mission loaded, ModMux starts the HUD scan once, when the option is on and it
   isn't a dedicated server.
 - **REPORT-032** No notification is shown on a dedicated server.

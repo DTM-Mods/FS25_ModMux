@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | ModMux |
 | Title German | ModMux |
 | Title French | ModMux |
-| Version | `1` `0` `0` `3` |
+| Version | `1` `0` `0` `4` |
 | Author | DTM Mods, Fennell |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |
@@ -68,6 +68,9 @@ Safety:
 Console for dedicated servers: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Single player and multiplayer. Every computer uses its own setup; on a server, the server's setup decides what the server runs.
 
+Changelog 1.0.0.4:
+- Fixed: on KEYS, the "Where" column added "anywhere" to a key when a later action could only fire in situations already listed. It now says "anywhere" only for an action that has no situation.
+
 Changelog 1.0.0.3:
 - Fixed: after a decision rebuilt a function, ADVANCED showed "How it runs now" with nothing under it. It now lists the chain as it was rebuilt.
 - Fixed: a ModMux error while leaving a game could reach the game; it is now logged and skipped.
@@ -121,6 +124,9 @@ Sicherheit:
 Konsole für dedizierte Server: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Einzel- und Mehrspieler. Jeder Rechner nutzt seine eigenen Einstellungen; auf einem Server entscheiden die des Servers, was der Server ausführt.
 
+Changelog 1.0.0.4:
+- Behoben: Bei TASTEN fügte die Spalte „Wo“ „überall“ hinzu, wenn eine weitere Aktion nur in schon genannten Lagen auslösen kann. Jetzt steht „überall“ nur für eine Aktion ohne Lage.
+
 Changelog 1.0.0.3:
 - Behoben: Nachdem eine Entscheidung eine Funktion neu gebaut hatte, zeigte ERWEITERT unter „So läuft es jetzt“ nichts an. Jetzt steht dort die neu gebaute Kette.
 - Behoben: Ein ModMux-Fehler beim Verlassen eines Spiels konnte das Spiel erreichen; er wird jetzt protokolliert und übersprungen.
@@ -171,6 +177,9 @@ Sécurité :
 
 Console pour serveurs dédiés : modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Solo et multijoueur. Chaque ordinateur utilise ses propres réglages ; sur un serveur, ceux du serveur décident de ce qu'il exécute.
+
+Changelog 1.0.0.4 :
+- Corrigé : dans KEYS, la colonne « Where » ajoutait « anywhere » quand une autre action ne pouvait se déclencher que dans des situations déjà nommées. « anywhere » ne sert plus qu'à une action sans situation.
 
 Changelog 1.0.0.3 :
 - Corrigé : après qu'une décision a reconstruit une fonction, ADVANCED affichait « How it runs now » sans rien dessous. La chaîne reconstruite y est maintenant listée.

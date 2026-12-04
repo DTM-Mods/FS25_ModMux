@@ -4,6 +4,12 @@
 
 # Patch notes
 
+## 1.0.0.4
+
+- Fixed: on KEYS, the **Where** column added "anywhere" when another action on that key could
+  only fire in situations already listed ("on foot, anywhere" for two on-foot actions). "anywhere" now shows only for
+  an action that has no situation of its own.
+
 ## 1.0.0.3
 
 - Fixed: after a decision rebuilt a function (a winner, a shared chain or a ranking), ADVANCED showed "How it runs now"
@@ -18,7 +24,7 @@
   the next load, what ModMux can see), each with a verdict and an **Open** button. The changes waiting for the next
   load are listed in words, with **Undo all**.
 - ERRORS shows **one line per mod** (its errors and warnings in the panel); **All messages** lists them one by one.
-- KEYS suggests a **free key** for each clash ("Free: Left Alt + G").
+- KEYS suggests a **free key** for a clash on one keyboard key, alone or with Ctrl, Shift or Alt ("Free: Left Alt + G").
 - The page is called just **ModMux**.
 - Easier to read: WHO BEATS WHOM shows only pairs that need a look (**Show all** lists the rest); every pair gets a
   verdict (**Broken**, **Check**, **Probably fine**, **Fine**) and a suggested fix, which is also the first button;

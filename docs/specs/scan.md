@@ -69,4 +69,4 @@ function make a conflict.
 ## Categories
 - **SCAN-050** A conflict's category is the first of wheels, hud, economy, weather, ai, animals, fields, production,
   placeables, player, vehicles, input, network whose words (`ModMuxScan.CATEGORIES`) appear in the class name, else in the
-  function name (case ignored); `other` when none does.
+  function name (case ignored); `other` when none does. Each word is listed once in its category.

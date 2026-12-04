@@ -1069,9 +1069,11 @@ end
 
 local function categoryText(category, seen)
     local words = {}
+    local named = false
     seen = seen or {}
     local known = {onfoot = true, vehicle = true, system = true}
     for word in tostring(category or ""):gmatch("%S+") do
+        named = true
         local lower = word:lower()
         local text
         if known[lower] then
@@ -1087,7 +1089,8 @@ local function categoryText(category, seen)
         end
     end
     if #words == 0 then
-        if seen[t("mm_keycat_any")] then
+        -- all its situations were named before: nothing new; no category at all: anywhere (once)
+        if named or seen[t("mm_keycat_any")] then
             return ""
         end
         seen[t("mm_keycat_any")] = true

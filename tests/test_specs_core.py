@@ -558,6 +558,16 @@ def categories():
     ids = lua_list(U.env.ModMuxScan.categoryIds())
     check(ids == ["wheels", "hud", "economy", "weather", "ai", "animals", "fields", "production", "placeables", "player",
                   "vehicles", "input", "network", "other"], "SCAN-050 the categories in order: %s" % ids)
+    doubled = U.lua_in_env('''local t = {}
+        for _, category in ipairs(ModMuxScan.CATEGORIES) do
+            local seen = {}
+            for _, word in ipairs(category.words) do
+                if seen[word] then table.insert(t, category.id .. ":" .. word) end
+                seen[word] = true
+            end
+        end
+        return table.concat(t, " ")''')
+    check(doubled == "", "SCAN-050 each word is listed once in its category: %r" % doubled)
 
 
 # ---------------------------------------------------------------------------------------------------------------

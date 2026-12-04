@@ -31,10 +31,12 @@ press does two things. ModMux only reads the key settings; the player changes th
   (second button) adds the ones with the game, "Show dismissed" (third) the dismissed ones; Dismiss / Restore (first)
   hides or shows a clash (saved).
 - **KEYS-021** A row shows the keys (`Controller: ` in front for other devices), the mods (`+ Game` when the game takes
-  part), where the actions can fire (each situation once, in the order of the actions; an action whose situations were
-  all named before adds "anywhere", once), and Mods / Mod + game (or Dismissed). The details explain the clash, list
+  part), where the actions can fire (see KEYS-024), and Mods / Mod + game (or Dismissed). The details explain the clash, list
   each action as `- <owner>: <its name in the controls menu, or its id> (<where>)`, the free key and how to fix it.
 - **KEYS-022** Where an action can fire: on foot (ONFOOT), in a vehicle (VEHICLE), always (SYSTEM), in a menu (MENU...),
   anywhere (no category), other words as they are.
 - **KEYS-023** Above the list: `<n> keys shared by mods, <m> shared by a mod and the game | from <your keys from
   inputBinding.xml | the mods' default keys>`.
+- **KEYS-024** The row's "where" names each situation once, in the order of the actions; an action without a category
+  adds "anywhere" (once); an action whose situations were all named before adds nothing (1.0.0.3 wrongly added
+  "anywhere" for it).

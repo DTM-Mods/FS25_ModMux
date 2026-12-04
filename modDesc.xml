@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.0.0.3</version>
+    <version>1.0.0.4</version>
     <title>
         <en>ModMux</en>
     </title>
@@ -38,6 +38,9 @@ Safety:
 
 Console for dedicated servers: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Single player and multiplayer. Every computer uses its own setup; on a server, the server's setup decides what the server runs.
+
+Changelog 1.0.0.4:
+- Fixed: on KEYS, the "Where" column added "anywhere" to a key when a later action could only fire in situations already listed. It now says "anywhere" only for an action that has no situation.
 
 Changelog 1.0.0.3:
 - Fixed: after a decision rebuilt a function, ADVANCED showed "How it runs now" with nothing under it. It now lists the chain as it was rebuilt.
@@ -87,6 +90,9 @@ Sicherheit:
 
 Konsole für dedizierte Server: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Einzel- und Mehrspieler. Jeder Rechner nutzt seine eigenen Einstellungen; auf einem Server entscheiden die des Servers, was der Server ausführt.
+
+Changelog 1.0.0.4:
+- Behoben: Bei TASTEN fügte die Spalte „Wo“ „überall“ hinzu, wenn eine weitere Aktion nur in schon genannten Lagen auslösen kann. Jetzt steht „überall“ nur für eine Aktion ohne Lage.
 
 Changelog 1.0.0.3:
 - Behoben: Nachdem eine Entscheidung eine Funktion neu gebaut hatte, zeigte ERWEITERT unter „So läuft es jetzt“ nichts an. Jetzt steht dort die neu gebaute Kette.

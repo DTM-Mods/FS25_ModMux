@@ -808,6 +808,35 @@ def lever_build():
 
 
 @test
+def lever_built_chain():
+    lines = U.lua_in_env('''
+        local A, B, Z, P = "FS25_AlphaWheels", "FS25_BetaHud", "FS25_ZetaDrive", "FS25_PiTools"
+        local function fn(mod) return setfenv(function() end, ModMuxOrigin.modEnvs[mod]) end
+        local fa, fb, fz, fp = fn(A), fn(B), fn(Z), fn(P)
+        local game = function() end
+        local function lines(conflict, plan)
+            local f, status, chain = ModMuxLevers.build(conflict, plan)
+            return table.concat(ModMuxTabs.chainLines(chain.layers, chain.floor, chain.lost, chain.hidden), "|")
+        end
+        -- shared on a plain replacement: B on top of Z's replacement, A hidden inside it, P lost
+        local shared = lines({id = "X.shared", layers = {{kind = "append", fn = fb, owner = B}, {kind = "replace", fn = fz, owner = Z}},
+            hidden = {{kind = "append", fn = fa, mod = A, state = "hidden"}}, lost = {{kind = "prepend", fn = fp, mod = P}}},
+            {mode = "shared"})
+        -- winner A on the game's function: B muted, P's lost change stays lost
+        local winner = lines({id = "X.winner", layers = {{kind = "append", fn = fb, owner = B}, {kind = "append", fn = fa, owner = A}},
+            hidden = {}, lost = {{kind = "prepend", fn = fp, mod = P}}, floor = game}, {mode = "winner", mod = A})
+        return shared, winner''')
+    head = TEXTS["mm_chain_head"]
+    check(lines[0] == "|".join([head, "1. PiTools: " + TEXTS["mm_layer_prepend"], "2. BetaHud: " + TEXTS["mm_layer_append"],
+                                "3. Zeta Drive: " + TEXTS["mm_layer_replace"], TEXTS["mm_layer_hidden"] % ("AlphaWheels", TEXTS["mm_layer_append"])]),
+          "LEVER-032 built on a plain replacement: the changes, the replacement, what stays inside it: %r" % lines[0])
+    check(lines[1] == "|".join([head, "1. AlphaWheels: " + TEXTS["mm_layer_append"], "2. " + TEXTS["mm_layer_floor"],
+                                TEXTS["mm_layer_lost"] % ("PiTools", TEXTS["mm_layer_prepend"])]),
+          "LEVER-032 built on the game's function: the winner, the game's original, the lost change that didn't come back: %r"
+          % lines[1])
+
+
+@test
 def lever_apply():
     L = fresh()
     L.lua_in_env('ModMux.settings.picks["Vehicle.update"] = {mode = "winner", mod = "FS25_NovaPhysics"}')
@@ -827,12 +856,29 @@ def lever_apply():
     check(applied.plan.mode == "winner" and applied.status == "ok" and applied.done is True, "LEVER-031 plan, status, done")
     check(L.env.ModMuxLevers.appliedCount == 1, "LEVER-031 one function rebuilt")
     after = L.conflict("Vehicle.update").after
-    check(after is not None and len(lua_list(after)) == 0, "LEVER-031 the chain read again after the levers (no layers)")
-    detail = L.lua_in_env('''
+    check(after is not None and [x.owner for x in lua_list(after)] == ["FS25_NovaPhysics"],
+          "LEVER-032 the chain the lever built is kept: %s" % ([x.owner for x in lua_list(after)] if after is not None else None))
+    advanced = '''
         local model = ModMuxTabs.build({tab = ModMuxTabs.CONFLICTS, view = ModMuxTabs.VIEW_ADVANCED})
-        for _, row in ipairs(model.rows) do if row.id == "Vehicle.update" then return table.concat(row.detail, "|") end end''')
-    chain = detail.split("How it runs now")[1].split("This load")[0]
-    check("AlphaWheels" not in chain and "the game's original" not in chain, "LEVER-031 ADVANCED shows that chain: %s" % chain)
+        for _, row in ipairs(model.rows) do if row.id == "Vehicle.update" then return table.concat(row.detail, "|") end end'''
+    chain = L.lua_in_env(advanced).split(TEXTS["mm_chain_head"])[1].split("This load")[0]
+    check(chain == "|1. NovaPhysics: %s|2. %s||" % (TEXTS["mm_layer_append"], TEXTS["mm_layer_floor"]),
+          "LEVER-032 ADVANCED shows the built chain, outermost first, then the game's original: %r" % chain)
+    # a timer around the rebuilt function changes nothing: it is looked through
+    L.lua_in_env('''local built = Vehicle.update
+        local timer = function(...) return built(...) end
+        ModMuxScan.transparent[timer] = built
+        Vehicle.update = timer
+        ModMux.refreshAppliedChains()''')
+    chain = L.lua_in_env(advanced).split(TEXTS["mm_chain_head"])[1].split("This load")[0]
+    check(chain == "|1. NovaPhysics: %s|2. %s||" % (TEXTS["mm_layer_append"], TEXTS["mm_layer_floor"]),
+          "LEVER-032 a timer around the built function is looked through: %r" % chain)
+    # another change put on top later: the chain is read from the function again (no game's original line)
+    in_mod(L, "FS25_BetaHud", "Vehicle.update = Utils.appendedFunction(Vehicle.update, function() end)")
+    L.lua_in_env("ModMux.refreshAppliedChains()")
+    chain = L.lua_in_env(advanced).split(TEXTS["mm_chain_head"])[1].split("This load")[0]
+    check(chain == "|1. BetaHud: %s||" % TEXTS["mm_layer_append"],
+          "LEVER-032 a function changed since the levers is read again, without the game's original: %r" % chain)
     # a plan that can't be built: a warning, nothing changes
     res = L.lua_in_env('''
         local T = {f = function() end}

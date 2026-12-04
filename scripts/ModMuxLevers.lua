@@ -12,7 +12,7 @@
 
 ModMuxLevers = {}
 
-ModMuxLevers.applied = {}           -- conflict id -> {plan, status}
+ModMuxLevers.applied = {}           -- conflict id -> {plan, status, done, fn, chain}
 ModMuxLevers.appliedCount = 0
 
 -- whole classes nobody may touch: loading, saving, menus, network, the mod system itself
@@ -138,7 +138,8 @@ function ModMuxLevers.units(conflict)
     return current, lost, hidden
 end
 
---- Builds the function a plan asks for. Returns func or nil, status:
+--- Builds the function a plan asks for. Returns func or nil, status, and with a func the chain it built
+-- ({layers outermost first, floor, hidden, lost}, for the ADVANCED view). Status:
 --   ok, partial (some muted parts sit inside a plain replacement and stay), same (nothing to change),
 --   noBase (the game's original is unknown, a plain replacement can't be removed), unsafe (no Utils helper)
 function ModMuxLevers.build(conflict, plan)
@@ -217,12 +218,15 @@ function ModMuxLevers.build(conflict, plan)
             end
         end
     end
-    for _, unit in ipairs(lost) do
+    local stillLost = {}
+    for i, unit in ipairs(lost) do
         local wanted = plan.mode == "shared" or (plan.mode == "winner" and unit.owner == plan.mod)
             or (plan.mode == "order" and priority(unit.owner) > replacerPriority)
         if wanted then
             table.insert(rest, unit)
             broughtBack = broughtBack + 1
+        else
+            table.insert(stillLost, conflict.lost[i])
         end
     end
 
@@ -264,7 +268,17 @@ function ModMuxLevers.build(conflict, plan)
         end
         f = helper(f, unit.fn)
     end
-    return f, partial and "partial" or "ok"
+    -- the chain as built, outermost first: what ADVANCED shows (the wrappers themselves can't be read back)
+    local layers = {}
+    for i = #rest, 1, -1 do
+        table.insert(layers, {kind = rest[i].kind, fn = rest[i].fn, owner = rest[i].owner})
+    end
+    if barrier ~= nil then
+        table.insert(layers, {kind = current[barrier].kind, fn = current[barrier].fn, owner = current[barrier].owner})
+    end
+    local chain = {layers = layers, floor = barrier == nil or nil, hidden = barrier ~= nil and conflict.hidden or nil,
+        lost = stillLost}
+    return f, partial and "partial" or "ok", chain
 end
 
 --- Applies a setup to every conflict it has a plan for. Returns how many functions were rebuilt.
@@ -274,7 +288,7 @@ function ModMuxLevers.applyAll(conflicts, setup)
     for _, conflict in ipairs(conflicts) do
         local plan = ModMuxLevers.planFor(conflict, setup)
         if plan.mode ~= "default" then
-            local f, status = ModMuxLevers.build(conflict, plan)
+            local f, status, chain = ModMuxLevers.build(conflict, plan)
             if f ~= nil then
                 conflict.slot.table[conflict.slot.key] = f
                 count = count + 1
@@ -284,7 +298,7 @@ function ModMuxLevers.applyAll(conflicts, setup)
                     ModMuxLevers.planText(plan), status)
             end
             ModMuxLevers.applied[conflict.id] = {plan = plan, status = f ~= nil and status or (status or "failed"),
-                done = f ~= nil}
+                done = f ~= nil, fn = f, chain = chain}
         end
     end
     ModMuxLevers.appliedCount = count

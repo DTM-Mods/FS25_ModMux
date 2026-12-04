@@ -4,6 +4,14 @@
 
 # Patch notes
 
+## 1.0.0.3
+
+- Fixed: after a decision rebuilt a function (a winner, a shared chain or a ranking), ADVANCED showed "How it runs now"
+  with nothing under it. It now lists the chain as it was rebuilt: the changes outermost first, then the mod's own
+  version it is built on or the game's original, then what stays inside that version and what still doesn't run.
+- Fixed: ModMux's last look at what it saw while playing, when you leave a game, could pass an error on to the game.
+  Like every other step of ModMux's own work, it is now logged and skipped.
+
 ## 1.0.0.2
 
 - New first tab **OVERVIEW**: one line per area (mod fights, key clashes, errors, hints, performance, what waits for

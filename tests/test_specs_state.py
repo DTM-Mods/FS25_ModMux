@@ -312,6 +312,23 @@ def abnormal_load():
 
 
 @test
+def own_errors_leaving():
+    # the evidence read when the map is left stops with an error: logged and skipped, leaving goes on
+    L = fresh()
+    L.load_mission()
+    L.lua_in_env('ModMuxScan.updateEvidence = function() error("evidence boom") end')
+    report = os.path.join(os.path.dirname(settings_path()), "ModMux.log")
+    if os.path.exists(report):
+        os.remove(report)
+    leave(L)
+    logs = [line for line in lua_list(L.g.LOGS) if "evidence boom" in line]
+    check(len(logs) == 1 and logs[0].startswith("error: [ModMux] evidence stopped with an error, ModMux carries on without it: "),
+          "SAFE-030 the evidence read when the map is left: logged and skipped: %s" % logs)
+    check(L.lua_in_env("return ModMux.errors[#ModMux.errors]") == "evidence", "SAFE-030 the step is noted")
+    check(os.path.exists(report), "SAFE-030 leaving goes on: the report is still written")
+
+
+@test
 def own_errors():
     L = fresh()
     res = L.lua_in_env('''local got

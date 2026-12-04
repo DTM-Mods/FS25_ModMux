@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.0.0.2</version>
+    <version>1.0.0.3</version>
     <title>
         <en>ModMux</en>
     </title>
@@ -38,6 +38,10 @@ Safety:
 
 Console for dedicated servers: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Single player and multiplayer. Every computer uses its own setup; on a server, the server's setup decides what the server runs.
+
+Changelog 1.0.0.3:
+- Fixed: after a decision rebuilt a function, ADVANCED showed "How it runs now" with nothing under it. It now lists the chain as it was rebuilt.
+- Fixed: a ModMux error while leaving a game could reach the game; it is now logged and skipped.
 
 Changelog 1.0.0.2:
 - CONFLICTS opens on WHO BEATS WHOM: one line per pair of mods, saying which one overwrites, may overwrite, takes over or runs after the other, with buttons to let either one win.
@@ -83,6 +87,10 @@ Sicherheit:
 
 Konsole für dedizierte Server: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Einzel- und Mehrspieler. Jeder Rechner nutzt seine eigenen Einstellungen; auf einem Server entscheiden die des Servers, was der Server ausführt.
+
+Changelog 1.0.0.3:
+- Behoben: Nachdem eine Entscheidung eine Funktion neu gebaut hatte, zeigte ERWEITERT unter „So läuft es jetzt“ nichts an. Jetzt steht dort die neu gebaute Kette.
+- Behoben: Ein ModMux-Fehler beim Verlassen eines Spiels konnte das Spiel erreichen; er wird jetzt protokolliert und übersprungen.
 
 Changelog 1.0.0.2:
 - KONFLIKTE öffnet mit WER GEGEN WEN: eine Zeile pro Mod-Paar, welcher den anderen überschreibt, evtl. überschreibt, übernimmt oder nach ihm läuft, mit Tasten, um einen gewinnen zu lassen.

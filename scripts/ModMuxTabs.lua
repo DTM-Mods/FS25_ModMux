@@ -490,8 +490,11 @@ function ModMuxTabs.advancedModel(ui)
         local detail = ModMuxTabs.explain(conflict)
         table.insert(detail, "")
         local chain = conflict.after or conflict.layers
-        for _, line in ipairs(ModMuxTabs.chainLines(chain, conflict.after == nil and conflict.floor or nil,
-            conflict.after == nil and conflict.lost or nil, conflict.after == nil and conflict.hidden or nil)) do
+        local view = conflict
+        if conflict.after ~= nil then
+            view = conflict.afterView or {}
+        end
+        for _, line in ipairs(ModMuxTabs.chainLines(chain, view.floor, view.lost, view.hidden)) do
             table.insert(detail, line)
         end
         table.insert(detail, "")

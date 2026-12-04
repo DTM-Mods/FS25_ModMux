@@ -655,13 +655,25 @@ function ModMux.onMissionLoaded()
     ModMux.pendingWarning = true
 end
 
---- after the levers: the chains as they are now, for the ADVANCED view
+--- after the levers: the chains as they are now, for the ADVANCED view. The rebuilt wrappers come from the game's own
+-- helpers, so reading the function shows no layers: while it still holds what the lever built, the built chain is shown.
 function ModMux.refreshAppliedChains()
     for id, entry in pairs(ModMuxLevers.applied) do
         local conflict = ModMuxScan.conflictById[id]
         if entry.done and conflict ~= nil and conflict.slot ~= nil then
             local value = rawget(conflict.slot.table, conflict.slot.key)
-            conflict.after = ModMuxScan.parse(value, id, conflict.slot.containerMod)
+            local inner, guard = value, 0
+            while ModMuxScan.transparent[inner] ~= nil and guard < 50 do
+                inner = ModMuxScan.transparent[inner]
+                guard = guard + 1
+            end
+            if entry.chain ~= nil and inner == entry.fn then
+                conflict.after = entry.chain.layers
+                conflict.afterView = entry.chain
+            else
+                conflict.after = ModMuxScan.parse(value, id, conflict.slot.containerMod)
+                conflict.afterView = nil
+            end
         end
     end
 end
@@ -758,7 +770,7 @@ function ModMux:deleteMap()
         ModMux.writeBoot("ok")
     end
     if ModMux.missionLoaded then
-        ModMux.checkEvidence()
+        ModMux.guard("evidence", ModMux.checkEvidence)
         -- the report gets the errors seen while playing
         ModMux.guard("report", ModMux.writeReport)
     end

@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | ModMux |
 | Title German | ModMux |
 | Title French | ModMux |
-| Version | `1` `0` `0` `2` |
+| Version | `1` `0` `0` `3` |
 | Author | DTM Mods, Fennell |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |
@@ -68,6 +68,10 @@ Safety:
 Console for dedicated servers: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Single player and multiplayer. Every computer uses its own setup; on a server, the server's setup decides what the server runs.
 
+Changelog 1.0.0.3:
+- Fixed: after a decision rebuilt a function, ADVANCED showed "How it runs now" with nothing under it. It now lists the chain as it was rebuilt.
+- Fixed: a ModMux error while leaving a game could reach the game; it is now logged and skipped.
+
 Changelog 1.0.0.2:
 - CONFLICTS opens on WHO BEATS WHOM: one line per pair of mods, saying which one overwrites, may overwrite, takes over or runs after the other, with buttons to let either one win.
 - Easier to read: only what needs a look is shown first, every pair gets a verdict (Broken, Check, Probably fine, Fine) and a suggested fix, functions are named in words, and the tabs show how many things wait on them.
@@ -117,6 +121,10 @@ Sicherheit:
 Konsole für dedizierte Server: modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Einzel- und Mehrspieler. Jeder Rechner nutzt seine eigenen Einstellungen; auf einem Server entscheiden die des Servers, was der Server ausführt.
 
+Changelog 1.0.0.3:
+- Behoben: Nachdem eine Entscheidung eine Funktion neu gebaut hatte, zeigte ERWEITERT unter „So läuft es jetzt“ nichts an. Jetzt steht dort die neu gebaute Kette.
+- Behoben: Ein ModMux-Fehler beim Verlassen eines Spiels konnte das Spiel erreichen; er wird jetzt protokolliert und übersprungen.
+
 Changelog 1.0.0.2:
 - KONFLIKTE öffnet mit WER GEGEN WEN: eine Zeile pro Mod-Paar, welcher den anderen überschreibt, evtl. überschreibt, übernimmt oder nach ihm läuft, mit Tasten, um einen gewinnen zu lassen.
 - Leichter zu lesen: zuerst nur, was angesehen werden sollte, jedes Paar bekommt ein Urteil (Kaputt, Prüfen, Wohl in Ordnung, In Ordnung) und einen Vorschlag, Funktionen stehen in Worten, und die Reiter zeigen, wie viel auf sie wartet.
@@ -163,6 +171,10 @@ Sécurité :
 
 Console pour serveurs dédiés : modMux, modMuxPick, modMuxPark, modMuxLevers, modMuxReport.
 Solo et multijoueur. Chaque ordinateur utilise ses propres réglages ; sur un serveur, ceux du serveur décident de ce qu'il exécute.
+
+Changelog 1.0.0.3 :
+- Corrigé : après qu'une décision a reconstruit une fonction, ADVANCED affichait « How it runs now » sans rien dessous. La chaîne reconstruite y est maintenant listée.
+- Corrigé : une erreur de ModMux en quittant une partie pouvait atteindre le jeu ; elle est maintenant consignée et ignorée.
 
 Changelog 1.0.0.2 :
 - Nouvel onglet OVERVIEW : tout ce que ModMux a trouvé sur une page, avec ce qui attend le prochain chargement et Undo all.

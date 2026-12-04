@@ -239,7 +239,7 @@ check(L.lua.eval("FS25_OmegaPlus").OMEGA_UPDATES is None, "PERF-020 parked Omega
 check(L.env.ModMuxPerf.parked["FS25_OmegaPlus"] is not None, "PERF-020 Omega counted as parked")
 check(L.env.ModMux.pendingCount() == 0, "SET-021 nothing pending after the levers applied")
 # re-scanning after the levers must not show the rebuilt chains as new lost changes
-check(L.conflict("Vehicle.draw").after is not None, "LEVER-031 chain after the levers kept for display")
+check(L.conflict("Vehicle.draw").after is not None, "LEVER-032 chain after the levers kept for display")
 # no structural change finished: simulate a crash in the first seconds (no frames, no deleteMap)
 check(boot_state() == "loading", "SAFE-002 boot marker 'loading' while levers are fresh")
 
